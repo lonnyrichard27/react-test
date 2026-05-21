@@ -1,10 +1,10 @@
 # Product Dashboard
 
 ## Setup
-`npm install` then `npm run dev` (port 5173). Login with any username + 4-char password.
+`pnpm install` then `pnpm run dev` (port 5173). Login with any username + 4-char password.
 
 ## Scripts
-`npm run dev` | `npm run build` | `npm test` | `npm run test:watch` | `npm run lint` | `npm run preview`
+`pnpm run dev` | `pnpm run build` | `pnpm test` | `pnpm run test:watch` | `pnpm run lint` | `pnpm run preview`
 
 ## Design Decisions
 - **React Query** owns all server state (products, categories, detail); **Zustand** owns only filter UI state (search, sort, page). Single source of truth, zero duplication.

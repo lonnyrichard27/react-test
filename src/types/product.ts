@@ -1,0 +1,45 @@
+export interface Product {
+  id: number;
+  title: string;
+  description: string;
+  price: number;
+  discountPercentage: number;
+  rating: number;
+  stock: number;
+  brand: string;
+  category: string;
+  thumbnail: string;
+  images: string[];
+  tags: string[];
+  meta: {
+    createdAt: string;
+    updatedAt: string;
+  };
+}
+
+export interface ProductsResponse {
+  products: Product[];
+  total: number;
+  skip: number;
+  limit: number;
+}
+
+export interface AddProductPayload {
+  title: string;
+  description: string;
+  price: number;
+  stock: number;
+  brand: string;
+  category: string;
+}
+
+export type SortOrder = "newest" | "oldest";
+
+export interface ProductFilters {
+  search: string;
+  category: string;
+  brand: string;
+  priceRange: [number, number] | null;
+  sortOrder: SortOrder;
+  page: number;
+}

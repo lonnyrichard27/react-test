@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Product Dashboard
 
-## Getting Started
+## Setup
+`npm install` then `npm run dev` (port 5173). Login with any username + 4-char password.
 
-First, run the development server:
+## Scripts
+`npm run dev` | `npm run build` | `npm test` | `npm run test:watch` | `npm run lint` | `npm run preview`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Design Decisions
+- **React Query** owns all server state (products, categories, detail); **Zustand** owns only filter UI state (search, sort, page). Single source of truth, zero duplication.
+- **Client-side filtering** because DummyJSON lacks combined filter/sort endpoints. All ~200 products fetched once, filtered via `useMemo` — instant UI on every keystroke.
+- **react-hook-form** for the Add Product modal — declarative validation, `onTouched` mode for per-field feedback, no manual state wiring.
+- **Axios** as HTTP layer, **Recharts** for the brand distribution chart, **Tailwind v4** for styling.
+- **Mock auth** via httpOnly-like cookies (SameSite=Lax). `hydrate()` restores session on mount; protected routes redirect to `/login`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Trade-offs
+- Client-side filtering won't scale past ~1k products — would need server-side pagination + filtering.
+- No virtual scrolling (10 rows/page makes it unnecessary). At scale, add `react-window`.
+- No E2E tests — only 18 RTL unit/integration tests. Playwright would cover full flows.
+- No i18n, no dark mode toggle, no URL-synced filters.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## With More Time
+URL search params for shareable filter state, Playwright E2E, dark mode, product edit/delete with optimistic updates, route-level error boundaries, skeleton for chart loading.
